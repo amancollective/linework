@@ -1,0 +1,33 @@
+{
+  "name": "linework",
+  "version": "1.0.0",
+  "description": "Patent-style line drawings from sketches, photos and 3D models, with reference numerals you place and a PDF laid out to the filing margins. Runs in your browser.",
+  "type": "module",
+  "license": "MIT",
+  "private": true,
+  "author": "Aman Dudeja (https://amandudeja.com)",
+  "homepage": "https://github.com/amancollective/linework",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/amancollective/linework.git"
+  },
+  "bugs": {
+    "url": "https://github.com/amancollective/linework/issues"
+  },
+  "keywords": [
+    "patent",
+    "patent-drawings",
+    "line-art",
+    "stl",
+    "technical-drawing",
+    "pdf",
+    "privacy"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "node scripts/serve.mjs",
+    "test": "node --test \"test/*.test.js\""
+  }
+}

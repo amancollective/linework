@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Linework: patent drawings from sketches, photos and 3D models</title>
+  <meta name="description" content="Turn sketches, photos and STL models into patent-style line drawings with reference numerals, and export a PDF laid out to the filing margins. Free, open source, and nothing leaves your browser.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#0B2540">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="app.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <a href="./" class="brand"><img src="logo.svg" alt="Linework" width="168" height="40"></a>
+    <nav aria-label="Links">
+      <a href="#how">How it works</a>
+      <a href="https://github.com/amancollective/linework">GitHub</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="intro" id="intro">
+      <h1>Patent drawings from what you already have.</h1>
+      <p>Turn a sketch, a photo or a 3D model into clean black line drawings, add reference numerals, and export a PDF laid out to the filing margins. Everything happens in this browser tab: your files never leave your computer.</p>
+    </section>
+
+    <section class="workspace" aria-label="Drawing workspace">
+      <aside class="panel sheets" aria-labelledby="h-sheets">
+        <h2 id="h-sheets">Sheets</h2>
+        <ol id="sheet-list" class="sheet-list"></ol>
+        <label class="btn primary file">Add a file<input type="file" id="file" accept=".stl,image/png,image/jpeg,image/webp,image/gif,model/stl" multiple></label>
+        <p class="hint">Sketches, photos (PNG, JPG, WebP) and 3D models (STL). You can also drop files on the page.</p>
+        <button type="button" class="btn ghost" id="example">Try the example</button>
+      </aside>
+
+      <section class="stage" aria-label="Sheet">
+        <div class="stage-bar">
+          <p id="mode-note" class="mode-note" role="status" aria-live="polite"></p>
+        </div>
+        <div id="paper" class="paper" tabindex="-1">
+          <div class="empty" id="empty">
+            <img src="favicon.svg" alt="" width="56" height="56">
+            <h2>Drop a sketch, photo or 3D model here</h2>
+            <p>Or use <b>Add a file</b>, or <b>Try the example</b> to see a finished set of drawings.</p>
+          </div>
+        </div>
+        <p class="stage-help" id="stage-help" hidden>Drag a numeral or the dot at the end of its line to move it. Select one and press Delete to remove it, or use the arrow keys to nudge it.</p>
+      </section>
+
+      <aside class="panel side" aria-label="Settings">
+        <section id="sheet-settings" hidden aria-labelledby="h-this">
+          <h2 id="h-this">This sheet</h2>
+          <div id="settings-image" hidden>
+            <fieldset class="seg">
+              <legend>The picture is a</legend>
+              <label><input type="radio" name="mode" value="sketch" checked> Sketch</label>
+              <label><input type="radio" name="mode" value="photo"> Photo</label>
+            </fieldset>
+            <label class="field">Detail <span class="val" id="detail-val"></span><input type="range" id="detail" min="0" max="1" step="0.05"></label>
+            <label class="field">Line thickness <span class="val" id="weight-val"></span><input type="range" id="weight" min="0" max="4" step="1"></label>
+          </div>
+          <div id="settings-model" hidden>
+            <label class="field">View<select id="view"></select></label>
+            <label class="field">Sharp edges to draw <span class="val" id="crease-val"></span><input type="range" id="crease" min="10" max="70" step="5"></label>
+            <label class="field">Line weight <span class="val" id="lw-val"></span><input type="range" id="lineweight" min="0.5" max="1.5" step="0.05"></label>
+          </div>
+          <p class="hint" id="source-missing" hidden>These settings need the original file, which isn't kept in saved projects. Add the file again to make a new sheet with other settings.</p>
+          <div class="row">
+            <button type="button" class="btn small ghost" id="move-up">Move up</button>
+            <button type="button" class="btn small ghost" id="move-down">Move down</button>
+            <button type="button" class="btn small danger" id="delete-sheet">Delete sheet</button>
+          </div>
+        </section>
+
+        <section aria-labelledby="h-parts">
+          <h2 id="h-parts">Reference numerals</h2>
+          <p class="hint">Each part keeps its numeral on every sheet. Press <b>Place</b>, then click the part on the drawing.</p>
+          <ul id="parts" class="parts"></ul>
+          <div class="row">
+            <button type="button" class="btn small" id="add-part">Add a part</button>
+            <button type="button" class="btn small ghost" id="renumber">Renumber 10, 12, 14…</button>
+          </div>
+        </section>
+
+        <section aria-labelledby="h-export">
+          <h2 id="h-export">Export</h2>
+          <label class="field">Paper<select id="page"><option value="letter">US Letter (8.5 × 11 in)</option><option value="a4">A4 (21 × 29.7 cm)</option></select></label>
+          <ul id="problems" class="problems" aria-label="Things to check"></ul>
+          <div class="row">
+            <button type="button" class="btn primary" id="export-pdf">Download PDF</button>
+            <button type="button" class="btn small ghost" id="export-svg">This sheet as SVG</button>
+          </div>
+          <div class="row">
+            <button type="button" class="btn small ghost" id="save">Save project</button>
+            <label class="btn small ghost file">Open project<input type="file" id="open" accept=".json,application/json"></label>
+          </div>
+          <p class="hint">Your work is kept in this browser. Save the project to keep a copy or move it to another computer.</p>
+        </section>
+      </aside>
+    </section>
+
+    <section class="how" id="how" aria-labelledby="h-how">
+      <h2 id="h-how">How it works</h2>
+      <ol class="steps">
+        <li><b>Add what you have.</b> A pencil sketch, a phone photo or an STL file exported from your CAD program. Each 3D view and each picture becomes its own sheet.</li>
+        <li><b>Clean it up.</b> Sketches lose the paper and shadows; photos become outlines. 3D models are drawn from the sides you pick, with hidden lines removed.</li>
+        <li><b>Number the parts.</b> Name a part once, place it on each sheet, and its numeral and lead line follow. Renumber the whole set in one click.</li>
+        <li><b>Export.</b> The PDF uses the margins and numeral sizes in the US rules (37 CFR 1.84), with sheet numbers and figure labels. Check every sheet against your office's rules before filing.</li>
+      </ol>
+      <p class="fine">Linework helps you make drawings; it doesn't give legal advice. Need it set up for your firm, or a drawing workflow built for your team? <a href="https://amandudeja.com">Aman Dudeja</a> can help.</p>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>Linework is free and open source under the MIT licence. <a href="https://github.com/amancollective/linework">Source on GitHub</a>.</p>
+  </footer>
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

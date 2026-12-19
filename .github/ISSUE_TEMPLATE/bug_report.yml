@@ -1,0 +1,33 @@
+name: Something's broken
+description: Linework isn't doing what it should.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what did you see instead?
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where?
+      options:
+        - Sketch or photo to line art
+        - 3D model views
+        - Reference numerals and lead lines
+        - PDF export and page layout
+        - Saving and opening projects
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: What you started from
+      description: Say whether it was a sketch, a photo or an STL file, and attach a file that shows the problem if you can share it. Don't attach anything from a real, unfiled invention. Remove anything private first.
+  - type: input
+    id: setup
+    attributes:
+      label: Browser, device or system
+      placeholder: e.g. Chrome on Windows, Safari on iPhone
